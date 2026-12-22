@@ -1,0 +1,13 @@
+{
+  "name": "imgfit",
+  "private": true,
+  "scripts": {
+    "build": "tailwindcss -i src/styles.css -o public/styles.css --minify",
+    "dev": "wrangler dev",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.16",
+    "wrangler": "^4.177.0"
+  }
+}
