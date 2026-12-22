@@ -1,4 +1,4 @@
-# Image Fitness Centre website
+# Image Fitness Center website
 
 A one-page static site, hosted on Cloudflare's free plan.
 
