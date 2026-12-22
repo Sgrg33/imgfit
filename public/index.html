@@ -22,6 +22,7 @@
         <symbol id="i-phone" viewBox="0 0 24 24"><path d="M9.36556 10.6821C10.302 12.3288 11.6712 13.698 13.3179 14.6344L14.2024 13.3961C14.4965 12.9845 15.0516 12.8573 15.4956 13.0998C16.9024 13.8683 18.4571 14.3353 20.0789 14.4637C20.599 14.5049 21 14.9389 21 15.4606V19.9234C21 20.4361 20.6122 20.8657 20.1022 20.9181C19.5723 20.9726 19.0377 21 18.5 21C9.93959 21 3 14.0604 3 5.5C3 4.96227 3.02742 4.42771 3.08189 3.89776C3.1343 3.38775 3.56394 3 4.07665 3H8.53942C9.0611 3 9.49513 3.40104 9.5363 3.92109C9.66467 5.54288 10.1317 7.09764 10.9002 8.50444C11.1427 8.9484 11.0155 9.50354 10.6039 9.79757L9.36556 10.6821ZM6.84425 10.0252L8.7442 8.66809C8.20547 7.50514 7.83628 6.27183 7.64727 5H5.00907C5.00303 5.16632 5 5.333 5 5.5C5 12.9558 11.0442 19 18.5 19C18.667 19 18.8337 18.997 19 18.9909V16.3527C17.7282 16.1637 16.4949 15.7945 15.3319 15.2558L13.9748 17.1558C13.4258 16.9425 12.8956 16.6915 12.3874 16.4061L12.3293 16.373C10.3697 15.2587 8.74134 13.6303 7.627 11.6707L7.59394 11.6126C7.30849 11.1044 7.05754 10.5742 6.84425 10.0252Z"/></symbol>
         <symbol id="i-time" viewBox="0 0 24 24"><path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM13 12H17V14H11V7H13V12Z"/></symbol>
         <symbol id="i-user" viewBox="0 0 24 24"><path d="M4 22C4 17.5817 7.58172 14 12 14C16.4183 14 20 17.5817 20 22H18C18 18.6863 15.3137 16 12 16C8.68629 16 6 18.6863 6 22H4ZM12 13C8.685 13 6 10.315 6 7C6 3.685 8.685 1 12 1C15.315 1 18 3.685 18 7C18 10.315 15.315 13 12 13ZM12 11C14.21 11 16 9.21 16 7C16 4.79 14.21 3 12 3C9.79 3 8 4.79 8 7C8 9.21 9.79 11 12 11Z"/></symbol>
+        <symbol id="i-snowflake" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5M3.4 10.4 6.8 9.5 5.9 6.1M20.6 13.6l-3.4.9.9 3.4M5.9 17.9l.9-3.4-3.4-.9M18.1 6.1l-.9 3.4 3.4.9"/></symbol>
     </svg>
 
     <nav class="bg-[#9B1C8D] text-white fixed w-full top-0 z-50 shadow-md">
@@ -55,7 +56,8 @@
     </nav>
 
     <section id="home" class="section pt-20 pb-10">
-        <div class="relative w-full h-[300px] mb-8 bg-cover bg-center" style="background-image: url('/images/logo.webp');">
+        <div class="relative w-full h-[300px] mb-8 bg-cover bg-center overflow-hidden" style="background-image: url('/images/logo.webp');">
+            <video id="home-video" data-src="/videos/home.mp4" class="home-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
             <div class="absolute inset-0 bg-primary bg-opacity-50 flex flex-col justify-center items-center text-white p-4 text-center">
                 <h1 class="text-3xl md:text-4xl font-bold mb-2">Move to the Rhythm</h1>
                 <p class="text-lg md:text-xl mb-6">Discover the joy of fitness through Zumba</p>
@@ -178,7 +180,7 @@
         </div>
     </footer>
 
-    <div class="fixed bottom-0 w-full bg-[#9B1C8D] text-white shadow-lg md:hidden">
+    <div class="fixed bottom-0 z-50 w-full bg-[#9B1C8D] text-white shadow-lg md:hidden">
         <div class="grid grid-cols-3 text-center">
             <a href="#home" class="tab-link flex flex-col items-center justify-center py-2 active">
                 <svg class="icon icon-lg" aria-hidden="true"><use href="#i-home-4"/></svg>
@@ -275,6 +277,59 @@
             window.addEventListener('scroll', setActiveLink, { passive: true });
             setActiveLink(); // Set initial state on page load
         });
+    </script>
+
+    <script id="home-video-script">
+        // Loads the video only after the page has finished loading, so it never slows the first view.
+        // The still image stays for visitors who save data, are on a slow connection or prefer less motion.
+        window.addEventListener('load', function() {
+            const video = document.getElementById('home-video');
+            const connection = navigator.connection || {};
+            const slow = connection.saveData || /2g/.test(connection.effectiveType || '');
+            if (!video || slow || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            video.addEventListener('playing', function() { video.classList.add('is-playing'); }, { once: true });
+            video.muted = true;
+            // Fetched whole, because iPhones need byte-range support to stream video and Cloudflare's static hosting has none
+            fetch(video.dataset.src)
+                .then(function(response) {
+                    if (!response.ok) throw new Error('Video unavailable');
+                    return response.blob();
+                })
+                .then(function(blob) {
+                    video.src = URL.createObjectURL(blob);
+                    return video.play();
+                })
+                .catch(function() {}); // Offline or autoplay blocked: the still image stays
+        });
+    </script>
+
+    <script id="snow-script">
+        // Temporary: snow falls only during December 2026 (Nepal time), then stops by itself.
+        // To remove it, delete this script, the i-snowflake symbol and the .snow styles in src/styles.css.
+        (function() {
+            const nepalTime = new Date(Date.now() + 345 * 60000); // UTC+5:45
+            if (nepalTime.toISOString().slice(0, 7) !== '2026-12') return;
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            const snow = document.createElement('div');
+            snow.className = 'snow';
+            snow.setAttribute('aria-hidden', 'true');
+            const count = window.innerWidth < 768 ? 16 : 30;
+            for (let i = 0; i < count; i++) {
+                const duration = 10 + Math.random() * 12;
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.style.left = Math.random() * 100 + '%';
+                flake.style.fontSize = 8 + Math.random() * 12 + 'px';
+                flake.style.opacity = 0.4 + Math.random() * 0.5;
+                flake.style.setProperty('--drift', Math.random() * 120 - 60 + 'px');
+                flake.style.animationDuration = duration + 's';
+                flake.style.animationDelay = -Math.random() * duration + 's';
+                flake.innerHTML = '<svg class="icon"><use href="#i-snowflake"/></svg>';
+                snow.appendChild(flake);
+            }
+            document.body.appendChild(snow);
+        })();
     </script>
 </body>
 </html>
