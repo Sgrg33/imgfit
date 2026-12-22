@@ -22,6 +22,21 @@ body {
 
 .nav-active { border-bottom: 2px solid white; }
 
+/* A soft glint sweeps across the title every few seconds */
+@media (prefers-reduced-motion: no-preference) {
+  .brand-shimmer {
+    background: linear-gradient(105deg, #fff 44%, #ff9df0 48%, #ffd76a 52%, #fff 56%) 100% 0 / 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: brand-shimmer 6s ease-in-out infinite;
+  }
+}
+@keyframes brand-shimmer {
+  0%, 55% { background-position: 100% 0; }
+  100% { background-position: 0 0; }
+}
+
 /* Leaves room for the fixed header when jumping to a section */
 .section { scroll-margin-top: 70px; }
 
