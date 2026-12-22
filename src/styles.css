@@ -39,6 +39,11 @@ body {
 
 /* Leaves room for the fixed header when jumping to a section */
 .section { scroll-margin-top: 70px; }
+#map { scroll-margin-top: 84px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 
 .tab-link.active { color: white; background-color: rgba(0, 0, 0, 0.1); }
 
