@@ -146,10 +146,13 @@
     <section id="contact" class="section pt-16 pb-20 px-4">
         <h2 class="text-2xl font-bold mb-6 text-gray-800">Contact Us</h2>
 
-        <div class="image-zoom-container">
-            <img src="/images/map.webp" width="663" height="642" alt="Map showing the exact location of Image Fitness Center" loading="lazy">
+        <div class="max-w-xl mx-auto mb-6">
+            <iframe id="map" data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1758!2d84.0007544!3d28.2055129!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3995950012cd661f%3A0xa7eaeda67b4db3cb!2sImage%20Fitness%20Center!5e0!3m2!1sen!2snp" title="Google map showing Image Fitness Center" class="block w-full h-80 rounded-lg shadow-md bg-gray-100" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <a href="https://www.google.com/maps?cid=12099744648173302731" target="_blank" rel="noopener" class="block w-full bg-white border border-primary text-primary py-4 mt-4 !rounded-button font-medium hover:bg-gray-100 transition duration-300 text-center text-lg">
+                <svg class="icon mr-2" aria-hidden="true"><use href="#i-map-pin"/></svg>Open in Google Maps
+            </a>
         </div>
-        
+
         <div class="bg-white p-6 rounded-lg shadow-md max-w-xl mx-auto">
             <h3 class="text-xl font-bold text-gray-800 mb-4">Find Us</h3>
             <div class="flex items-start mb-4">
@@ -162,9 +165,6 @@
                     <p class="text-gray-700">Pokhara, Nepal</p>
                 </div>
             </div>
-            <a href="https://www.google.com/maps?cid=12099744648173302731" target="_blank" rel="noopener" class="block w-full border border-primary text-primary py-4 mb-4 !rounded-button font-medium hover:bg-gray-100 transition duration-300 text-center text-lg">
-                <svg class="icon mr-2" aria-hidden="true"><use href="#i-map-pin"/></svg>Open in Google Maps
-            </a>
             <a href="tel:+9779840448068" class="block w-full bg-[#9B1C8D] text-white py-4 !rounded-button font-medium hover:bg-opacity-90 transition duration-300 text-center text-lg">
                 <svg class="icon mr-2" aria-hidden="true"><use href="#i-phone"/></svg>Call Us
             </a>
@@ -284,6 +284,21 @@
             // Keeps the footer year current
             document.getElementById('year').textContent = new Date().getFullYear();
         });
+    </script>
+
+    <script id="map-script">
+        // Loads the Google map only when the visitor scrolls near it, so it never slows the first view.
+        (function() {
+            const map = document.getElementById('map');
+            const show = function() { map.src = map.dataset.src; };
+            if (!('IntersectionObserver' in window)) return show();
+            const observer = new IntersectionObserver(function(entries) {
+                if (!entries.some(function(entry) { return entry.isIntersecting; })) return;
+                observer.disconnect();
+                show();
+            }, { rootMargin: '400px' });
+            observer.observe(map);
+        })();
     </script>
 
     <script id="home-video-script">
