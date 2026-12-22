@@ -4,12 +4,6 @@
   font-weight: 100 900;
   font-display: swap;
 }
-@font-face {
-  font-family: 'Agdasima';
-  src: url('/fonts/agdasima.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
 
 @tailwind base;
 @tailwind components;
