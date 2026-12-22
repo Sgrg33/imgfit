@@ -316,11 +316,12 @@
             snow.setAttribute('aria-hidden', 'true');
             const count = window.innerWidth < 768 ? 16 : 30;
             for (let i = 0; i < count; i++) {
-                const duration = 10 + Math.random() * 12;
+                const size = 6 + Math.pow(Math.random(), 2) * 34; // 6 to 40px, mostly small with a few large
+                const duration = 20 - size / 4 + Math.random() * 6; // Larger flakes look closer, so they fall faster
                 const flake = document.createElement('div');
                 flake.className = 'snowflake';
                 flake.style.left = Math.random() * 100 + '%';
-                flake.style.fontSize = 8 + Math.random() * 12 + 'px';
+                flake.style.fontSize = size + 'px';
                 flake.style.opacity = 0.4 + Math.random() * 0.5;
                 flake.style.setProperty('--drift', Math.random() * 120 - 60 + 'px');
                 flake.style.animationDuration = duration + 's';
