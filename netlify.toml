@@ -1,0 +1,5 @@
+# Keeps the current Netlify site working until the Cloudflare one is live.
+# Delete this file once Netlify is switched off.
+[build]
+  command = "npm run build"
+  publish = "public"
